@@ -2,7 +2,9 @@
 
 A deliberately small, dependency-free static site for the Discipline launch waitlist. No build step, external fonts, analytics, browser storage, service worker or third-party runtime assets.
 
-**Local implementation only:** browser tests use fixtures. The production API, retention/removal operations, CORS and published Pages site still need parent/operator verification before launch.
+**Deployed and verified, 27 November 2026:** `https://teejay.dev/discipline-website/`, GitHub Pages `main:/` with HTTPS enforced. Executable commit `d4177eafb84279429deac1155b5294f320e4fcfc` was read back as built. Public HTML/CSS/tokens/JavaScript matched local qualified bytes; actual hosted mobile/desktop screenshots were inspected.
+
+Parent qualification exercised the actual public form twice with one controlled reserved-domain address, verified exactly one private `discipline` record, independent Clarity enrollment, source/consent/365-day retention and persistence across service restart. Only controlled test rows were removed through the correct private CLI, then read back absent. Live exact CORS allow/deny, wrong-source rejection, direct-origin denial and sandbox/private-mode checks passed. Evidence is outside public source at `/home/hermes/workspace/product-sites-evidence/2026-11-27/`. These hosted checks are separate from the fixture-only local suite; no confirmation/launch email sending is implemented or activated.
 
 ## Pages and files
 
