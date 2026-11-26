@@ -1,0 +1,42 @@
+/* Hallmark · pre-emit critique: P5 H4 E4 S5 R5 V3
+ * Locked identity: Discipline — Paper, Ink, One Signal.
+ * Palette is preserved exactly from the app's DESIGN.md, not rotated.
+ */
+:root {
+  color-scheme: light;
+  --color-paper: #FAF7F1;
+  --color-surface: #F3EEE6;
+  --color-ink: #211B17;
+  --color-muted: #6C625A;
+  --color-rule: #C9BFB4;
+  --color-control-border: #82746A;
+  --color-accent: #2F6B4F;
+  --color-accent-soft: #E4EEE7;
+  --color-accent-ink: var(--color-paper);
+  --color-danger: #9A4037;
+  --color-disabled: #A69D94;
+  --color-transparent: transparent;
+  --font-body: system-ui, sans-serif;
+  --font-display: var(--font-body);
+  --space-micro: 0.25rem;
+  --space-small: 0.5rem;
+  --space-compact: 0.75rem;
+  --space-medium: 1rem;
+  --space-edge-compact: 1.25rem;
+  --space-edge: 1.5rem;
+  --space-large: 2rem;
+  --space-section: 2.5rem;
+  --space-touch: 3rem;
+  --space-screen: 4rem;
+  --text-meta: 0.875rem;
+  --text-body: 1rem;
+  --text-section: 1.25rem;
+  --text-title: 1.75rem;
+  --text-display: 2.125rem;
+  --text-hero: 3rem;
+  --radius-control: 10px;
+  --radius-icon: 14px;
+  --rule-width: 1px;
+  --rule-focus: 2px;
+  --control-height: 3.25rem;
+}

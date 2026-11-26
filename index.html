@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="description" content="Build routines. Set deadlines. Follow through. Join the Discipline waitlist for launch emails. Coming to Android and iOS.">
+  <meta name="referrer" content="no-referrer">
+  <title>Discipline — Do what you said.</title>
+  <link rel="canonical" href="https://teejay.dev/discipline-website/">
+  <link rel="icon" type="image/png" href="/discipline-website/assets/icon.png">
+  <link rel="apple-touch-icon" href="/discipline-website/assets/icon.png">
+  <link rel="stylesheet" href="/discipline-website/assets/site.css">
+  <script defer src="/discipline-website/assets/waitlist.js"></script>
+</head>
+<body>
+  <div class="page-shell">
+    <main class="landing">
+      <div class="identity">
+        <img class="app-icon" src="/discipline-website/assets/icon.png" width="64" height="64" alt="">
+        <span class="wordmark">Discipline</span>
+      </div>
+      <h1>Do what you said.</h1>
+      <p class="lede">Build routines. Set deadlines. Follow through.</p>
+      <p class="platforms">
+        <span>Coming to</span>
+        <span class="platform"><img src="/discipline-website/assets/android.svg" width="20" height="20" alt="">Android</span>
+        <span class="platform"><img src="/discipline-website/assets/apple.svg" width="20" height="20" alt="">iOS</span>
+      </p>
+      <form id="waitlist-form" class="waitlist" method="post" action="https://clarity-api.tjagent.cc/discipline/v1/waitlist" data-state="idle" novalidate aria-label="Discipline waitlist" aria-describedby="consent">
+        <label for="email">Email address</label>
+        <div class="form-controls">
+          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" required disabled aria-describedby="consent waitlist-status">
+          <button id="waitlist-submit" type="submit" disabled>Join waitlist</button>
+        </div>
+        <p id="consent" class="consent">By joining, you agree to launch emails. <a href="/discipline-website/privacy/">Privacy</a>.</p>
+        <p id="javascript-note" class="javascript-note">JavaScript is needed to join. This form is disabled until it’s ready.</p>
+        <div id="waitlist-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+          <strong id="status-title"></strong>
+          <span id="status-message"></span>
+        </div>
+      </form>
+    </main>
+    <footer class="footer">
+      <a href="/discipline-website/privacy/">Privacy</a>
+      <a href="/discipline-website/support/">Support</a>
+    </footer>
+  </div>
+</body>
+</html>

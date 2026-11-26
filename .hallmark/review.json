@@ -1,0 +1,30 @@
+{
+  "date": "2026-11-27",
+  "scope": "Visual/source review plus local Chromium fixtures; no live API or deployment acceptance",
+  "subjectiveScores": {"philosophy": 5, "hierarchy": 4, "execution": 4, "specificity": 5, "restraint": 5, "variety": 3},
+  "slopReview": {
+    "result": "Applicable sparse-page visual, token, interaction, copy and responsive gates reviewed; no open findings in this scope",
+    "identityExceptions": [
+      "System font and exact app hex values are intentional locked design authority, not catalog fallbacks.",
+      "No navigation or additional marketing sections: the explicit one-task brief overrides archetype defaults.",
+      "Single-screen statement/form has no subsequent hero section; section-to-section padding asymmetry is inapplicable.",
+      "Enlarged text may reflow button labels; ordinary-size labels are verified single-line.",
+      "Imported brand-mark fill is fixed to the same app ink; SVG path geometry is preserved."
+    ],
+    "notPresent": ["cards", "feature grids", "invented statistics", "testimonials", "store badges", "fake chrome", "gradients", "decorative animation", "external fonts", "tracking"]
+  },
+  "verification": [
+    "npm ci completed with browser downloads disabled: two test packages, no runtime dependencies.",
+    "npm run check passed.",
+    "npm test passed: 23 browser subtests plus their parent test, 24 TAP passes, zero failures.",
+    "320/375/414/768/1440 CSS-pixel viewport readbacks and no horizontal overflow verified.",
+    "Exact email/consent/source payload, duplicate locking, strict confirmation, invalid/negative/uncertain results and manual retry verified with fixtures.",
+    "Real 12-second held-header and held-body deadlines, ignored abort and late-body isolation verified.",
+    "No-JavaScript disabled mode and 200% text reflow verified.",
+    "Project-prefixed linked pages/assets, no unexpected external requests and zero browser errors verified.",
+    "Fifteen actual browser screenshots saved outside the public repository.",
+    "Nine palette contrast pairs computed: active text pairs meet 4.5:1, control boundaries meet 3:1."
+  ],
+  "remaining": ["live API/CORS", "retention and removal operations", "GitHub Pages publication", "published-origin smoke"],
+  "limits": "Not a full assistive-technology, cross-browser, physical-device or legal-compliance certification."
+}

@@ -1,0 +1,13 @@
+{
+  "name": "discipline-website",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Static Discipline launch waitlist; no runtime dependencies or build step.",
+  "scripts": {
+    "test": "node --test tests/smoke.test.mjs",
+    "check": "node --check assets/waitlist.js && node --check tests/smoke.test.mjs"
+  },
+  "devDependencies": {
+    "playwright": "1.64.1"
+  }
+}
