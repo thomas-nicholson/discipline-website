@@ -11,7 +11,20 @@
   "palette": "exact app palette; no catalog rotation or invented dark mode",
   "motion": "none",
   "framework": "static HTML, CSS and vanilla JavaScript",
-  "shortestJourney": "Read identity and pitch; enter email; intentionally join beside launch-email consent; read local acceptance or actionable failure.",
-  "introduced": ["project-prefixed static routes", "single-field form", "responsive layout", "local-only browser tests"],
-  "excluded": ["app edits", "deployment", "live signup", "store availability claims", "screenshots", "feature sections", "tracking", "browser persistence"]
+  "shortestJourney": "Recognise intended outcome, inspect actual preview/benefits if needed, enter email, intentionally request launch notification, read local outcome.",
+  "introduced": [
+    "source-linked current component previews",
+    "source-supported benefit story",
+    "ungated commitment example",
+    "concise availability/email objections",
+    "one maintained form and return CTAs"
+  ],
+  "excluded": [
+    "app edits",
+    "backend/service changes",
+    "store availability claims",
+    "false social proof or urgency",
+    "tracking",
+    "browser persistence"
+  ]
 }

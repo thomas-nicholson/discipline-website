@@ -1,0 +1,61 @@
+{
+  "capture_date": "2026-11-27T11:15:01.686029+11:00",
+  "source_commit": "220598a3bb73df65d6e1e99477b4273284db7aef",
+  "method": "Actual app components mounted through React Native Web and captured in Chrome; browser shell uses system-ui sans-serif. Not native/device screenshots.",
+  "fixtures": "Maintained synthetic TodayScreen and PhotoCheckInSheet examples; no personal data",
+  "cropping": "Literal Today upper-content crop and photo-sheet element crop; no content redrawn or moved",
+  "limitations": [
+    "Browser font metrics/geometry and zero safe-area insets are not native layout acceptance",
+    "Settled static animation adapter; callbacks do not launch camera/gallery or call a backend",
+    "Today date is synthetic, not the capture date",
+    "Native Android/iOS layouts and behaviour may differ"
+  ],
+  "source_files": [
+    {
+      "path": "__tests__/PhotoCheckInSheet.test.tsx",
+      "sha256": "a8be539ae28b89447434ec18e8415c2746977713be49234a7d0d736026caa88d"
+    },
+    {
+      "path": "__tests__/TodayScreen.test.tsx",
+      "sha256": "afd35db50f3dfc828af414527b022d3babb193ad82f1d2c09f708f4d4c1860d6"
+    },
+    {
+      "path": "components/PhotoCheckInSheet.tsx",
+      "sha256": "f8aa92f75022c535e9db2782adcf82aa83aa971553b54229b173dcb4441a1771"
+    },
+    {
+      "path": "components/TodayScreen.tsx",
+      "sha256": "0cfd4fce3e210e07b6f7664bb6172142666e06594a6a655a2e2931cd064a2326"
+    },
+    {
+      "path": "components/ui/ActionButton.tsx",
+      "sha256": "6790c8684964c0c14bf05804714e0b89256981084b0df4fafd648cc60918296a"
+    },
+    {
+      "path": "theme/disciplineTheme.ts",
+      "sha256": "e420d40fae057774ae928700d3842a518a176859c83a63c099abea9edf1ea71d"
+    }
+  ],
+  "assets": [
+    {
+      "file": "today.webp",
+      "width": 1170,
+      "height": 990,
+      "sha256": "05aebdce0b84e7d3c8838fe3c21e5de86b45fe691932757a719ba68c012d65f6",
+      "bytes": 26380,
+      "source_file": "discipline-today-development-preview-detail.png",
+      "source_sha256": "4f4e6cbf25226788df7b1b8efc3435d4e3e225bddc94ac53fe74a0fe7043e932",
+      "encoding": "Lossless WebP; decoded RGB pixels equal source PNG crop"
+    },
+    {
+      "file": "photo-checkin.webp",
+      "width": 1170,
+      "height": 1026,
+      "sha256": "7cc652d13705b6a5a2c6a3bbbc4da894031817ebc5fb43dd237355f70ded5557",
+      "bytes": 24346,
+      "source_file": "discipline-photo-development-preview.png",
+      "source_sha256": "94b6975ef300e80680481eaa29e5f695a14975f42ea472896433fc177562daa4",
+      "encoding": "Lossless WebP; decoded RGB pixels equal source PNG crop"
+    }
+  ]
+}

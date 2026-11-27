@@ -1,6 +1,6 @@
 # Discipline waitlist website
 
-A deliberately small, dependency-free static site for the Discipline launch waitlist. No build step, external fonts, analytics, browser storage, service worker or third-party runtime assets.
+An app-matched promotional site for the Discipline launch waitlist: source-supported benefits, actual component development previews, and one intentional email form. No build step, external fonts, analytics, browser storage, service worker or third-party runtime assets. See [RESEARCH.md](RESEARCH.md) for the research, claim and screenshot boundaries, and [VERIFICATION.md](VERIFICATION.md) for current qualification.
 
 **Deployed and verified, 27 November 2026:** `https://teejay.dev/discipline-website/`, GitHub Pages `main:/` with HTTPS enforced. Executable commit `d4177eafb84279429deac1155b5294f320e4fcfc` was read back as built. Public HTML/CSS/tokens/JavaScript matched local qualified bytes; actual hosted mobile/desktop screenshots were inspected.
 

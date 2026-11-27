@@ -12,8 +12,8 @@ const require = createRequire(import.meta.url);
 const { chromium } = require(process.env.PLAYWRIGHT_MODULE || 'playwright');
 const prefix = '/discipline-website/';
 const api = 'https://clarity-api.tjagent.cc/discipline/v1/waitlist';
-const evidence = path.resolve(process.env.EVIDENCE_DIR || path.join(root, '..', 'discipline-website-evidence', '2026-11-27'));
-const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.svg': 'image/svg+xml' };
+const evidence = path.resolve(process.env.EVIDENCE_DIR || path.join(root, '..', 'discipline-website-evidence', '2026-11-27-promotional'));
+const mime = { '.html': 'text/html', '.css': 'text/css', '.js': 'text/javascript', '.png': 'image/png', '.webp': 'image/webp', '.svg': 'image/svg+xml' };
 const report = { scope: 'Local Chromium; API fixtures only; no live signup', viewports: [], screenshots: [], checks: [] };
 
 async function serve() {
@@ -52,7 +52,12 @@ async function settled(page) {
   await page.locator('#waitlist-submit:not([disabled])').waitFor();
   await page.evaluate(async () => {
     await document.fonts.ready;
-    await Promise.all([...document.images].map(image => image.decode()));
+    // Trigger below-fold assets before awaiting decode; lazy loading must not hang the gate.
+    for (const image of document.images) image.loading = 'eager';
+    await Promise.race([
+      Promise.all([...document.images].map(image => image.decode())),
+      new Promise((_, reject) => setTimeout(() => reject(new Error('Preview images did not load')), 10000)),
+    ]);
   });
 }
 
@@ -80,7 +85,7 @@ async function geometry(page, expectedWidth) {
 await test('Discipline waitlist: responsive, accessible, honest and bounded', { timeout: 120_000 }, async t => {
   await mkdir(evidence, { recursive: true });
   // Fails before implementation rather than accepting a static-server 404.
-  assert.match(await readFile(path.join(root, 'index.html'), 'utf8'), /Do what you said\./);
+  assert.match(await readFile(path.join(root, 'index.html'), 'utf8'), /Turn “I will”/);
   const { server, origin } = await serve();
   const browser = await chromium.launch({ executablePath: process.env.CHROME_PATH || '/usr/bin/google-chrome', headless: true, args: ['--no-sandbox'] });
   const unexpected = [];
@@ -104,20 +109,57 @@ await test('Discipline waitlist: responsive, accessible, honest and bounded', { 
         await page.setViewportSize({ width, height: width >= 768 ? 960 : 812 });
         await page.goto(origin + prefix);
         await settled(page);
-        assert.equal(await page.locator('h1').innerText(), 'Do what you said.');
+        assert.match(await page.locator('h1').innerText(), /Turn “I will”\s*into “I did”\./);
         assert.equal(await page.locator('form').count(), 1);
-        assert.equal(await page.locator('nav, .card, iframe, video').count(), 0);
+        assert.equal(await page.locator('iframe, video').count(), 0);
+        assert.equal(await page.locator('.product-preview .app-preview').count(), 2);
+        assert.equal(await page.locator('.product-preview figcaption').count(), 2);
+        assert.match(await page.locator('.hero-copy').innerText(), /Free to join/);
+        assert.equal(await page.locator('#waitlist-submit').innerText(), 'Notify me at launch');
         assert.match(await page.locator('.platforms').innerText(), /Coming to\s+Android\s+iOS/);
         assert.equal(await page.getByLabel('Email address', { exact: true }).getAttribute('autocomplete'), 'email');
         report.viewports.push(await geometry(page, width));
         await screenshot(page, `root-${width}.png`);
       });
     }
+    await t.test('genuine preview images load at their declared aspect ratios', async () => {
+      await page.goto(origin + prefix);
+      await settled(page);
+      const images = await page.locator('.app-preview').evaluateAll(nodes => nodes.map(image => ({
+        loaded: image.complete && image.naturalWidth > 0,
+        declared: Number(image.getAttribute('width')) / Number(image.getAttribute('height')),
+        actual: image.naturalWidth / image.naturalHeight,
+        alt: image.alt,
+      })));
+      assert.equal(images.length, 2);
+      for (const image of images) {
+        assert.equal(image.loaded, true);
+        assert.ok(Math.abs(image.declared - image.actual) < .001, JSON.stringify(image));
+        assert.match(image.alt, /development preview/i);
+      }
+    });
+    await t.test('later invitation returns to the one email field; preview and FAQ are ungated', async () => {
+      await page.setViewportSize({ width: 375, height: 812 });
+      await page.goto(origin + prefix);
+      await settled(page);
+      let requests = 0;
+      await page.route(api, route => { requests++; return route.abort(); });
+      await page.locator('.closing .cta-link').click();
+      assert.equal(await page.locator(':focus').getAttribute('id'), 'email');
+      assert.equal(await page.locator('form').count(), 1);
+      assert.match(await page.locator('.useful-plan').innerText(), /read 10 pages/i);
+      await page.getByText('What emails will I get?', { exact: true }).click();
+      assert.match(await page.locator('details[open]').innerText(), /doesn’t commit you to a purchase/);
+      assert.equal(requests, 0);
+      await page.unroute(api);
+    });
     await t.test('keyboard focus and visible input outline', async () => {
       await page.setViewportSize({ width: 375, height: 812 });
       await page.goto(origin + prefix);
       await settled(page);
       await page.keyboard.press('Tab');
+      assert.equal(await page.locator(':focus').getAttribute('class'), 'skip-link');
+      for (let step = 0; step < 8 && await page.locator(':focus').getAttribute('id') !== 'email'; step++) await page.keyboard.press('Tab');
       assert.equal(await page.locator(':focus').getAttribute('id'), 'email');
       const style = await page.locator('#email').evaluate(element => {
         const s = getComputedStyle(element); return { outline: s.outlineStyle, width: parseFloat(s.outlineWidth) };

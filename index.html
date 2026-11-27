@@ -4,9 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="color-scheme" content="light">
-  <meta name="description" content="Build routines. Set deadlines. Follow through. Join the Discipline waitlist for launch emails. Coming to Android and iOS.">
+  <meta name="theme-color" content="#FAF7F1">
+  <meta name="description" content="Turn intentions into a concrete routine. Choose your days, set a reminder and deadline, and check in your way. Join Discipline’s Android and iOS launch waitlist.">
   <meta name="referrer" content="no-referrer">
-  <title>Discipline — Do what you said.</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Discipline — Turn ‘I will’ into ‘I did’.">
+  <meta property="og:description" content="Choose your days. Set a reminder and a deadline. Check in your way. Get the Discipline launch email.">
+  <meta property="og:url" content="https://teejay.dev/discipline-website/">
+  <title>Discipline — Turn ‘I will’ into ‘I did’.</title>
   <link rel="canonical" href="https://teejay.dev/discipline-website/">
   <link rel="icon" type="image/png" href="/discipline-website/assets/icon.png">
   <link rel="apple-touch-icon" href="/discipline-website/assets/icon.png">
@@ -14,36 +19,121 @@
   <script defer src="/discipline-website/assets/waitlist.js"></script>
 </head>
 <body>
-  <div class="page-shell">
-    <main class="landing">
-      <div class="identity">
-        <img class="app-icon" src="/discipline-website/assets/icon.png" width="64" height="64" alt="">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="page-shell marketing-shell">
+    <header class="site-header wrap">
+      <a class="identity" href="/discipline-website/" aria-label="Discipline home">
+        <img class="app-icon" src="/discipline-website/assets/icon.png" width="44" height="44" alt="">
         <span class="wordmark">Discipline</span>
-      </div>
-      <h1>Do what you said.</h1>
-      <p class="lede">Build routines. Set deadlines. Follow through.</p>
-      <p class="platforms">
-        <span>Coming to</span>
-        <span class="platform"><img src="/discipline-website/assets/android.svg" width="20" height="20" alt="">Android</span>
-        <span class="platform"><img src="/discipline-website/assets/apple.svg" width="20" height="20" alt="">iOS</span>
-      </p>
-      <form id="waitlist-form" class="waitlist" method="post" action="https://clarity-api.tjagent.cc/discipline/v1/waitlist" data-state="idle" novalidate aria-label="Discipline waitlist" aria-describedby="consent">
-        <label for="email">Email address</label>
-        <div class="form-controls">
-          <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" required disabled aria-describedby="consent waitlist-status">
-          <button id="waitlist-submit" type="submit" disabled>Join waitlist</button>
+      </a>
+      <a class="header-link" href="#how-it-works">See the app</a>
+    </header>
+    <main id="main" class="marketing">
+      <section class="hero wrap" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <h1 id="hero-title">Turn “I will”<br>into “I did”.</h1>
+          <p class="hero-lede">For the routines you keep meaning to start.</p>
+          <p class="hero-explanation">Choose your days. Set a reminder and a deadline. Check in with a photo, your location or your own word.</p>
+          <form id="waitlist-form" class="waitlist" method="post" action="https://clarity-api.tjagent.cc/discipline/v1/waitlist" data-state="idle" novalidate aria-label="Discipline waitlist" aria-describedby="signup-offer consent">
+            <p id="signup-offer" class="signup-offer">Get the launch email. Start with one routine.</p>
+            <label for="email">Email address</label>
+            <div class="form-controls">
+              <input id="email" name="email" type="email" inputmode="email" autocomplete="email" autocapitalize="none" spellcheck="false" maxlength="254" placeholder="you@example.com" required disabled aria-describedby="consent waitlist-status">
+              <button id="waitlist-submit" type="submit" disabled>Notify me at launch</button>
+            </div>
+            <p class="signup-reassurance">Free to join. No account or payment needed.</p>
+            <p id="consent" class="consent">By joining, you agree to Discipline launch emails. <a href="/discipline-website/privacy/">Privacy</a>.</p>
+            <p id="javascript-note" class="javascript-note">JavaScript is needed to join. This form is disabled until it’s ready.</p>
+            <div id="waitlist-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
+              <strong id="status-title"></strong>
+              <span id="status-message"></span>
+            </div>
+          </form>
+          <p class="platforms">
+            <span>Coming to</span>
+            <span class="platform"><img src="/discipline-website/assets/android.svg" width="20" height="20" alt="">Android</span>
+            <span class="platform"><img src="/discipline-website/assets/apple.svg" width="20" height="20" alt="">iOS</span>
+          </p>
         </div>
-        <p id="consent" class="consent">By joining, you agree to launch emails. <a href="/discipline-website/privacy/">Privacy</a>.</p>
-        <p id="javascript-note" class="javascript-note">JavaScript is needed to join. This form is disabled until it’s ready.</p>
-        <div id="waitlist-status" class="form-status" role="status" aria-live="polite" aria-atomic="true" tabindex="-1">
-          <strong id="status-title"></strong>
-          <span id="status-message"></span>
+        <figure class="product-preview hero-preview">
+          <img class="app-preview" src="/discipline-website/assets/previews/today.webp" width="1170" height="990" fetchpriority="high" alt="Discipline development preview showing a focused Today view with example routines and their check-in actions.">
+          <figcaption>Today, made clear.<span>Development preview · example routines</span><span>Rendered from app components in a browser. Native layout and behaviour may differ.</span></figcaption>
+        </figure>
+      </section>
+
+      <section id="how-it-works" class="benefit-story wrap" aria-labelledby="benefits-title">
+        <div class="benefit-copy">
+          <h2 id="benefits-title">Give a good intention<br>something to stand on.</h2>
+          <p class="section-intro">“Do it more often” leaves a lot undecided. Make the next step specific.</p>
+          <dl class="benefits">
+            <div>
+              <dt>Your days. Your rhythm.</dt>
+              <dd>Make it daily, or choose the weekdays that fit your life. The routine has a place in your week—not just a place on a list.</dd>
+            </div>
+            <div>
+              <dt>A nudge and a finish line.</dt>
+              <dd>A reminder tells you when to act. A separate deadline makes “later” concrete.</dd>
+            </div>
+            <div>
+              <dt>A check-in that fits.</dt>
+              <dd>Use your own word, a photo or a check-in at your chosen place. Decide what done means before you begin.</dd>
+            </div>
+          </dl>
         </div>
-      </form>
+        <figure class="product-preview checkin-preview">
+          <img class="app-preview" src="/discipline-website/assets/previews/photo-checkin.webp" width="1170" height="1026" loading="lazy" decoding="async" alt="Discipline photo check-in development preview, with a clear photo requirement and actions to take or choose a photo.">
+          <figcaption>Make “done” mean something.<span>Development preview · example data</span></figcaption>
+        </figure>
+      </section>
+
+      <section class="daily-focus wrap" aria-labelledby="today-title">
+        <h2 id="today-title">Your day. Not your entire backlog.</h2>
+        <div>
+          <p>Open Today to see the commitments due now, their deadlines and the next check-in. Keep your attention on the routine in front of you.</p>
+          <a class="text-link" href="#email">Get the launch email <span aria-hidden="true">→</span></a>
+        </div>
+      </section>
+
+      <section class="useful-plan wrap" aria-labelledby="plan-title">
+        <div>
+          <h2 id="plan-title">Make your next promise specific.</h2>
+          <p>You can start with this—even before the app arrives.</p>
+        </div>
+        <div class="plan-example">
+          <p class="plan-template">I’ll <strong>[action]</strong> on <strong>[days]</strong>, by <strong>[time]</strong>.<br>Done means <strong>[clear check-in]</strong>.</p>
+          <p class="plan-detail">For example: read 10 pages on weeknights, by 9 pm. Check in when finished.</p>
+        </div>
+      </section>
+
+      <section class="questions wrap" aria-labelledby="questions-title">
+        <h2 id="questions-title">Before you join.</h2>
+        <div class="question-list">
+          <details>
+            <summary>Is it available yet?</summary>
+            <p>This is the launch waitlist. Android and iOS are planned, and we’ll email you when Discipline is ready. The images show development previews; the final apps may look different.</p>
+          </details>
+          <details>
+            <summary>What emails will I get?</summary>
+            <p>Only Discipline launch emails. Joining is free, doesn’t create an app account and doesn’t commit you to a purchase. You can <a href="/discipline-website/support/">ask us to remove your email</a> at any time.</p>
+          </details>
+          <details>
+            <summary>Is this a to-do list?</summary>
+            <p>Discipline is built around repeating commitments: your days, a reminder, a deadline and a chosen way to check in. It’s a home for the routines you want to keep, rather than every task you might do.</p>
+          </details>
+        </div>
+      </section>
+
+      <section class="closing wrap" aria-labelledby="closing-title">
+        <div>
+          <h2 id="closing-title">One routine is a good start.</h2>
+          <p>Have one in mind? Get the email when Discipline is ready.</p>
+        </div>
+        <a class="cta-link" href="#email">Notify me at launch</a>
+      </section>
     </main>
-    <footer class="footer">
-      <a href="/discipline-website/privacy/">Privacy</a>
-      <a href="/discipline-website/support/">Support</a>
+    <footer class="footer wrap marketing-footer">
+      <span>Discipline. Do what you said.</span>
+      <div><a href="/discipline-website/privacy/">Privacy</a><a href="/discipline-website/support/">Support</a></div>
     </footer>
   </div>
 </body>
